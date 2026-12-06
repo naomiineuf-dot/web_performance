@@ -201,13 +201,6 @@ const SUBTITLE_CUES = [
 
 const ARCHIVE_FILES = [
   {
-    cat: "강의 교안 · MD",
-    title: "00_수업교안_공연키트_안티그래비티.md",
-    desc: "90분 워크숍 타임테이블 및 안티그래비티 실전 프롬프트 가이드",
-    href: "./assets/공연키트_강의패키지/00_수업교안_공연키트_안티그래비티.md",
-    action: "열기 / 다운로드"
-  },
-  {
     cat: "완성 샘플 · HTML",
     title: "PULSE01_표준_공연키트_매뉴얼.html",
     desc: "해외 극장 스태프용 표준 공연 키트 & 큐시트 인터랙티브 매뉴얼",
@@ -251,13 +244,6 @@ const ARCHIVE_FILES = [
     href: "./assets/공연키트_강의패키지/02_완성샘플_공연키트/PULSE01_다국어_자막_샘플.srt",
     action: "다운로드",
     download: true
-  },
-  {
-    cat: "실습 원본 · PNG",
-    title: "해외투어_긴급메일.png",
-    desc: "파리 극장 5인·45분·250kg 스펙 변경 돌발 미션 이미지",
-    href: "./assets/공연키트_강의패키지/01_실습용_원본자료/해외투어_긴급메일.png",
-    action: "이미지 보기"
   },
   {
     cat: "실습 원본 · TXT",
