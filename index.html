@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STAGE KIT STUDIO — 《PULSE 01》 공연창작 예술 & 글로벌 쇼케이스</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 상단 스크롤 진행 바 -->
+  <div class="stage-progress" id="stageProgress" aria-hidden="true"></div>
+
+  <!-- 극장 암전(시어터 모드) 오버레이 -->
+  <div class="theater-dimmer" id="theaterDimmer" aria-hidden="true"></div>
+
+  <!-- 커서 스포트라이트 효과 -->
+  <div class="cursor-spotlight" id="cursorSpotlight" aria-hidden="true"></div>
+
+  <!-- 헤더 내비게이션 -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#overture" class="brand-mark">
+        <span class="brand-crest" aria-hidden="true">✦</span>
+        <span class="brand-text">
+          <strong>STAGE KIT STUDIO</strong>
+          <small>PERFORMING ARTS &amp; SHOW-IN-A-BOX</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="주요 섹션">
+        <a href="#overture">서막</a>
+        <a href="#screening-room">발표 무대</a>
+        <a href="#repertoire">레퍼토리</a>
+        <a href="#kit-simulator">공연키트 시뮬레이터</a>
+        <a href="#archive">자료실</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="./11-9(월)%20보도자료%20요약.pdf" download="11-9(월)_보도자료_요약.pdf" class="btn btn-gold btn-sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>요약 PDF</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. OVERTURE: 공연예술 히어로 무대 -->
+    <section id="overture" class="overture-section">
+      <div class="stage-curtain stage-curtain-left" aria-hidden="true"></div>
+      <div class="stage-curtain stage-curtain-right" aria-hidden="true"></div>
+      <div class="spotlight-beam beam-amber" aria-hidden="true"></div>
+      <div class="spotlight-beam beam-uv" aria-hidden="true"></div>
+
+      <div class="container overture-grid">
+        <div class="overture-copy">
+          <div class="playbill-meta">
+            <span class="meta-pill">SHOW-IN-A-BOX · EDITION 2026</span>
+            <span class="meta-dot">•</span>
+            <span>글로벌 넌버벌 공연 창작 패키지</span>
+          </div>
+
+          <h1 class="overture-title">
+            일회성 무대를 넘어,<br />
+            세계 어디서나 재현되는<br />
+            <em>공연 창작 키트</em>
+          </h1>
+
+          <p class="overture-desc">
+            모던 리듬·피지컬 넌버벌 퍼포먼스 <strong>《PULSE 01》</strong>의 연습실 메모, 큐시트, 장비 체크리스트,
+            해외 투어 경량화 시뮬레이션과 발표 영상·요약 PDF를 하나의 인터랙티브 무대에 담았습니다.
+          </p>
+
+          <div class="overture-cta">
+            <a href="#screening-room" class="btn btn-crimson">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              <span>발표 영상 무대 보기</span>
+            </a>
+            <a href="./11-9(월)%20보도자료%20요약.pdf" download="11-9(월)_보도자료_요약.pdf" class="btn btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>보도자료 요약 PDF 다운로드</span>
+            </a>
+          </div>
+
+          <div class="overture-metrics">
+            <div class="metric-item">
+              <span class="metric-num">5<small>편</small></span>
+              <span class="metric-label">극단 레퍼토리 비교</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-num">4<small>Scenes</small></span>
+              <span class="metric-label">인터랙티브 큐시트</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-num">420<small>→250kg</small></span>
+              <span class="metric-label">파리 투어 경량화</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-num">13<small>종</small></span>
+              <span class="metric-label">패키지 원본·완성 자료</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측: 무대 프로그램 카드 -->
+        <aside class="playbill-card" aria-label="공연 프로그램 요약">
+          <div class="playbill-card-header">
+            <span class="tag-uv">FEATURED PRODUCTION</span>
+            <span class="playbill-code">NO. 01 / NON-VERBAL</span>
+          </div>
+          <h2 class="playbill-name">PULSE 01</h2>
+          <p class="playbill-sub">스틸 드럼 · 알루미늄 사다리 · LED 스틱 · 바디 퍼커션</p>
+
+          <dl class="playbill-specs">
+            <div>
+              <dt>표준 편성</dt>
+              <dd>출연 8명 · 60분 · 10m×8m</dd>
+            </div>
+            <div>
+              <dt>파리 컴팩트</dt>
+              <dd>출연 5명 · 45분 · 6m×5m</dd>
+            </div>
+            <div>
+              <dt>언어 장벽</dt>
+              <dd>0% (대사 없는 넌버벌 리듬극)</dd>
+            </div>
+            <div>
+              <dt>핵심 미션</dt>
+              <dd>화물 420kg → 250kg 이하 감량</dd>
+            </div>
+          </dl>
+
+          <!-- 오프닝 내레이션 오디오 프리뷰 -->
+          <div class="narration-box">
+            <div class="narration-head">
+              <span class="narration-badge">🎙️ 오프닝 영문 내레이션</span>
+              <button type="button" class="btn-mini" id="narrationToggleBtn">재생하기</button>
+            </div>
+            <audio id="narrationAudio" src="./assets/공연키트_강의패키지/02_완성샘플_공연키트/PULSE01_오프닝_영문내레이션.wav" preload="metadata"></audio>
+            <div class="subtitle-live" id="subtitleLive">
+              <p class="sub-en">“Welcome to PULSE 01, Paris Studio B Edition.”</p>
+              <p class="sub-ko">재생 버튼을 누르면 자막과 함께 오프닝 안내 음성이 재생됩니다.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. SCREENING ROOM: MP4 발표 영상 & 극장 암전 모드 -->
+    <section id="screening-room" class="section screening-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">ACT I · STAGE SCREENING ROOM</span>
+            <h2 class="section-title">《PULSE 01》 글로벌 홍보영상 상영관</h2>
+            <p class="section-subtitle">
+              <code>PULSE01_글로벌_홍보영상.mp4</code> 영상을 극장 암전 모드와 함께 바로 감상하고, 요약 PDF를 내려받을 수 있습니다.
+            </p>
+          </div>
+          <div class="screening-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="theaterModeBtn" aria-pressed="false">
+              <span class="dot-indicator" aria-hidden="true"></span>
+              <span>극장 암전 모드</span>
+            </button>
+            <a href="./11-9(월)%20보도자료%20요약.pdf" download="11-9(월)_보도자료_요약.pdf" class="btn btn-gold btn-sm">
+              <span>요약 PDF 저장</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="stage-player-frame" id="stagePlayerFrame">
+          <div class="video-wrapper">
+            <video
+              id="mainVideo"
+              class="stage-video"
+              src="./assets/공연키트_강의패키지/02_완성샘플_공연키트/PULSE01_글로벌_홍보영상.mp4"
+              controls
+              playsinline
+              preload="metadata"
+            >
+              브라우저가 HTML5 비디오 재생을 지원하지 않습니다.
+            </video>
+          </div>
+
+          <div class="player-control-bar">
+            <div class="player-status">
+              <span class="live-dot" id="videoStatusDot"></span>
+              <span id="videoStatusText">재생 준비 완료 · PULSE01_글로벌_홍보영상.mp4</span>
+            </div>
+            <div class="player-speed-group" role="group" aria-label="재생 속도">
+              <span class="speed-label">재생 속도</span>
+              <button type="button" class="speed-btn" data-speed="0.75">0.75x</button>
+              <button type="button" class="speed-btn active" data-speed="1">1.0x</button>
+              <button type="button" class="speed-btn" data-speed="1.25">1.25x</button>
+              <button type="button" class="speed-btn" data-speed="1.5">1.5x</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. REPERTOIRE: 극단 5개 작품 비교 탐색 -->
+    <section id="repertoire" class="section repertoire-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">ACT II · REPERTOIRE ARCHIVE</span>
+            <h2 class="section-title">극단 5개 레퍼토리 &amp; 글로벌 키트 선별</h2>
+            <p class="section-subtitle">
+              <code>연습실_공연메모.txt</code>에 담긴 5개 창작 공연을 비교하고, 왜 <strong>《PULSE 01》</strong>이 해외 소극장 투어용 키트로 낙점되었는지 확인하세요.
+            </p>
+          </div>
+          <div class="filter-pills" role="tablist" aria-label="레퍼토리 필터">
+            <button type="button" class="filter-pill active" data-filter="all">전체 5작품</button>
+            <button type="button" class="filter-pill" data-filter="nonverbal">넌버벌</button>
+            <button type="button" class="filter-pill" data-filter="tour-ready">소극장 키트 적합</button>
+          </div>
+        </div>
+
+        <div class="repertoire-grid" id="repertoireGrid">
+          <!-- JS로 렌더링 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KIT SIMULATOR: PULSE 01 투어 모드 & 큐시트 & 장비 무게 계산기 -->
+    <section id="kit-simulator" class="section simulator-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">ACT III · SHOW-IN-A-BOX SIMULATOR</span>
+            <h2 class="section-title">《PULSE 01》 무대 스펙 &amp; 큐시트 시뮬레이터</h2>
+            <p class="section-subtitle">
+              파리 극장의 긴급 스펙 변경 메일에 맞춰 <strong>8인 표준 투어</strong>와 <strong>5인 파리 컴팩트 투어</strong>를 즉시 전환해 보세요.
+            </p>
+          </div>
+
+          <!-- 투어 모드 스위처 -->
+          <div class="mode-switcher" role="group" aria-label="투어 모드 선택">
+            <button type="button" class="mode-btn active" data-mode="standard">
+              <strong>8인 표준 투어</strong>
+              <span>60분 · 10m×8m · 420kg</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="paris">
+              <strong>5인 파리 컴팩트</strong>
+              <span>45분 · 6m×5m · ≤250kg</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 현재 모드 요약 배너 -->
+        <div class="spec-banner" id="specBanner">
+          <!-- JS로 업데이트 -->
+        </div>
+
+        <div class="simulator-layout">
+          <!-- 좌측: 타임라인 큐시트 -->
+          <div class="panel cue-panel">
+            <div class="panel-header">
+              <h3>⏱️ 씬별 표준 큐시트 (Scene 1–4)</h3>
+              <span class="panel-badge" id="cueModeBadge">표준 60분</span>
+            </div>
+            <div class="cue-tabs" id="cueTabs" role="tablist">
+              <!-- JS로 렌더링 -->
+            </div>
+            <div class="cue-detail-card" id="cueDetailCard">
+              <!-- JS로 렌더링 -->
+            </div>
+          </div>
+
+          <!-- 우측: 장비·소품 체크리스트 & 무게 계산기 -->
+          <div class="panel gear-panel">
+            <div class="panel-header">
+              <h3>🎒 장비·소품 체크리스트 &amp; 항공 화물 계산기</h3>
+              <div class="weight-meter">
+                <span class="weight-value" id="totalWeightValue">420.0 kg</span>
+                <span class="weight-limit" id="weightLimitBadge">표준 기준</span>
+              </div>
+            </div>
+
+            <div class="weight-bar-track" aria-hidden="true">
+              <div class="weight-bar-fill" id="weightBarFill"></div>
+            </div>
+            <p class="weight-helper" id="weightHelperText">
+              체크박스로 현장 점검을 완료하거나, <strong>현지 렌탈/조달</strong>을 눌러 항공 위탁 무게를 줄여보세요.
+            </p>
+
+            <ul class="gear-list" id="gearList">
+              <!-- JS로 렌더링 -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ARCHIVE: 강의 패키지 & 요약 PDF 자료실 -->
+    <section id="archive" class="section archive-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">FINALE · PRODUCTION ARCHIVE</span>
+            <h2 class="section-title">공연키트 자료실 &amp; 다운로드</h2>
+            <p class="section-subtitle">
+              모든 관련 파일이 이 폴더(<code>web_performance</code>) 안에 함께 구성되어 있습니다. 클릭하여 바로 열거나 다운로드하세요.
+            </p>
+          </div>
+        </div>
+
+        <!-- 대표 다운로드 배너 (요약 PDF + 발표 영상) -->
+        <div class="featured-downloads">
+          <div class="featured-card featured-pdf">
+            <div class="featured-icon">📄</div>
+            <div class="featured-info">
+              <span class="featured-tag">SUMMARY DOCUMENT · PDF</span>
+              <h3>11-9(월) 보도자료 요약.pdf</h3>
+              <p>핵심 요약 내용이 담긴 공식 PDF 문서입니다. 클릭 즉시 다운로드됩니다.</p>
+            </div>
+            <a href="./11-9(월)%20보도자료%20요약.pdf" download="11-9(월)_보도자료_요약.pdf" class="btn btn-gold">
+              다운로드
+            </a>
+          </div>
+
+          <div class="featured-card featured-mp4">
+            <div class="featured-icon">🎬</div>
+            <div class="featured-info">
+              <span class="featured-tag">PROMO VIDEO · MP4</span>
+              <h3>PULSE01_글로벌_홍보영상.mp4</h3>
+              <p>상단 상영관에서 바로 재생하거나 로컬 파일로 내려받을 수 있습니다.</p>
+            </div>
+            <div class="featured-btn-group">
+              <a href="#screening-room" class="btn btn-crimson btn-sm">무대서 재생</a>
+              <a href="./assets/공연키트_강의패키지/02_완성샘플_공연키트/PULSE01_글로벌_홍보영상.mp4" download="PULSE01_글로벌_홍보영상.mp4" class="btn btn-outline btn-sm">저장</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 공연키트 강의패키지 전체 파일 그리드 -->
+        <div class="archive-grid" id="archiveGrid">
+          <!-- JS로 렌더링 -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>STAGE KIT STUDIO</strong> · 공연창작 예술 &amp; 《PULSE 01》 글로벌 공연 키트
+      </div>
+      <div class="footer-links">
+        <a href="./11-9(월)%20보도자료%20요약.pdf" download="11-9(월)_보도자료_요약.pdf">요약 PDF 다운로드</a>
+        <a href="#screening-room">발표 영상 재생</a>
+        <a href="#overture">맨 위로 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
