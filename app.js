@@ -346,15 +346,144 @@ theaterModeBtn.addEventListener("click", () => {
   theaterModeBtn.querySelector("span:last-child").textContent = active ? "극장 조명 켜기" : "극장 암전 모드";
 });
 
-// 4. 레퍼토리 필터 & 렌더링
+// 4. 레퍼토리 필터 & 클릭 상세 키트 연동
+const REP_KIT_DETAILS = {
+  "pulse-01": {
+    kitScore: "98 / 100 · 글로벌 쇼인어박스(Show-in-a-Box) 최적작",
+    bepPreset: { seats: 250, price: 45000, shows: 6, occupancy: 75, fixedCost: 2800, varCost: 150, feeRate: 10 },
+    gear: [
+      { cat: "타악기", name: "메인 대형 스틸 드럼 (4대)", weight: "140kg", note: "현지 렌탈 대체 시 140kg 절감" },
+      { cat: "타악기", name: "휴대용 스네어 드럼 (8개)", weight: "36kg", note: "출연진 1인 1개" },
+      { cat: "일상소품", name: "접이식 알루미늄 사다리 (4개)", weight: "32kg", note: "Scene 2 리듬 배틀용" },
+      { cat: "LED장비", name: "프로그래밍 LED 스틱 (16쌍)", weight: "4.8kg", note: "기내 수하물 휴대" },
+      { cat: "무대장치", name: "대형 메트로놈 오브제 (1대)", weight: "15kg", note: "Scene 1 오프닝 중앙 배치" },
+      { cat: "소모품", name: "리듬용 알루미늄 캔 (24개)", weight: "2.4kg", note: "매 회차 현지 마트 조달 가능" }
+    ]
+  },
+  starlight: {
+    kitScore: "72 / 100 · 국내 도서관·유치원 순회형 키트",
+    bepPreset: { seats: 180, price: 25000, shows: 10, occupancy: 80, fixedCost: 1200, varCost: 80, feeRate: 10 },
+    gear: [
+      { cat: "영상장비", name: "고출력 OHP 프로젝터 (2대)", weight: "24kg", note: "예비 램프 2개 별도 지참" },
+      { cat: "무대장치", name: "대형 흰색 실크 스크린 (1장)", weight: "18kg", note: "트러스 걸이용(주름 방지)" },
+      { cat: "소품", name: "아크릴 관절 인형 세트 (18종)", weight: "27kg", note: "파손 주의(에어캡 포장)" },
+      { cat: "음향장비", name: "소형 포터블 앰프 (1대)", weight: "25kg", note: "유치원/도서관용" },
+      { cat: "운송", name: "암막 커튼 및 전용 케이스 (4박스)", weight: "86kg", note: "완전 암막 필수" }
+    ]
+  },
+  attic: {
+    kitScore: "78 / 100 · 소극장 경량 투어형 (승용차 이동)",
+    bepPreset: { seats: 150, price: 35000, shows: 12, occupancy: 75, fixedCost: 1500, varCost: 90, feeRate: 10 },
+    gear: [
+      { cat: "무대가구", name: "원목 책상 & 의자 (1식)", weight: "44kg", note: "현지 극장 대여 가능" },
+      { cat: "조명소품", name: "빈티지 스탠드 조명 (2개)", weight: "9kg", note: "220V 전용(해외 변압기 확인)" },
+      { cat: "소품", name: "낡은 여행가방 및 소도구 (3개)", weight: "18kg", note: "내부 소품 포함" },
+      { cat: "음향소품", name: "빈티지 LP 턴테이블 (1대)", weight: "10kg", note: "바늘 여분 챙길 것" },
+      { cat: "운송", name: "소품 하드케이스 (2박스)", weight: "14kg", note: "승용차 이동 가능" }
+    ]
+  },
+  "metal-circus": {
+    kitScore: "35 / 100 · 대형 야외 축제 전용 (항공 키트 불가)",
+    bepPreset: { seats: 1000, price: 50000, shows: 4, occupancy: 70, fixedCost: 9500, varCost: 600, feeRate: 12 },
+    gear: [
+      { cat: "무대장치", name: "조립식 철제 트러스 구조물 (1식)", weight: "950kg", note: "야외 광장 전용(12m 높이)" },
+      { cat: "안전장비", name: "공중 아크로바틱 하네스·로프 (14벌)", weight: "84kg", note: "매 공연 전 안전 점검표 작성" },
+      { cat: "안전장비", name: "대형 추락방지 에어매트 (4개)", weight: "260kg", note: "송풍기 2대 포함" },
+      { cat: "음향장비", name: "야외용 고출력 스피커·발전기 (8통)", weight: "336kg", note: "2.5톤 트럭 운송 필수" },
+      { cat: "운송", name: "대형 철제 운송 랙 (4대)", weight: "220kg", note: "항공 운송 불가" }
+    ]
+  },
+  "sound-flower": {
+    kitScore: "58 / 100 · 중극장 퓨전 콘서트형 (검역 유의)",
+    bepPreset: { seats: 400, price: 50000, shows: 5, occupancy: 70, fixedCost: 3800, varCost: 220, feeRate: 12 },
+    gear: [
+      { cat: "전통악기", name: "25현 가야금 (2대)", weight: "24kg", note: "습도 민감(기내 반입 권장)" },
+      { cat: "전통악기", name: "해금 (2대)", weight: "7kg", note: "동식물성 소재 검역(CITES) 확인" },
+      { cat: "전통악기", name: "대금 및 소금 세트 (2세트)", weight: "5kg", note: "온도 변화 주의" },
+      { cat: "무대·음향", name: "국악기 전용 수음·운송 패키지", weight: "274kg", note: "총 화물 310kg" }
+    ]
+  }
+};
+
+let selectedRepId = "pulse-01";
+let currentRepFilter = "all";
+
+function renderRepDetail(repId) {
+  const panel = document.getElementById("repDetailPanel");
+  const item = REPERTOIRE_DATA.find((r) => r.id === repId);
+  const detail = REP_KIT_DETAILS[repId];
+  if (!panel || !item || !detail) return;
+
+  panel.innerHTML = `
+    <div class="rep-detail-head">
+      <div>
+        <span class="tag-uv">${detail.kitScore}</span>
+        <h3 class="rep-detail-title">${item.title} — 공연 창작 키트 상세 스펙</h3>
+        <p class="playbill-sub">${item.genre} · ${item.cast} · ${item.duration} · ${item.weight} · ${item.language}</p>
+      </div>
+      <div class="rep-detail-actions">
+        <button type="button" class="btn btn-gold btn-sm" id="applyRepToBepBtn">
+          <span>이 공연으로 손익분기점 계산하기 →</span>
+        </button>
+        ${
+          repId === "pulse-01"
+            ? `<a href="#kit-simulator" class="btn btn-outline btn-sm">큐시트·무게 시뮬레이터 열기</a>`
+            : ""
+        }
+      </div>
+    </div>
+    <p class="rep-note">${item.note}</p>
+    <div class="rep-gear-grid">
+      ${detail.gear
+        .map(
+          (g) => `
+          <div class="rep-gear-item">
+            <div class="rep-gear-item-top">
+              <span>${g.cat}</span>
+              <strong>${g.weight}</strong>
+            </div>
+            <strong>${g.name}</strong>
+            <span>${g.note}</span>
+          </div>
+        `
+        )
+        .join("")}
+    </div>
+  `;
+
+  document.getElementById("applyRepToBepBtn")?.addEventListener("click", () => {
+    const p = detail.bepPreset;
+    if (bepEls.seats) {
+      bepEls.seats.value = p.seats;
+      bepEls.price.value = p.price;
+      bepEls.shows.value = p.shows;
+      bepEls.occupancy.value = p.occupancy;
+      bepEls.fixedCost.value = p.fixedCost;
+      bepEls.varCost.value = p.varCost;
+      bepEls.feeRate.value = p.feeRate;
+      document.querySelectorAll(".bep-preset-btn").forEach((btn) => {
+        btn.classList.remove("active");
+        btn.setAttribute("aria-selected", "false");
+      });
+      updateBepDashboard();
+    }
+    document.getElementById("bep-dashboard")?.scrollIntoView({ behavior: "smooth" });
+  });
+}
+
 function renderRepertoire(filter = "all") {
+  currentRepFilter = filter;
   const grid = document.getElementById("repertoireGrid");
   const list = REPERTOIRE_DATA.filter((item) => filter === "all" || item.tags.includes(filter));
+
+  if (!list.some((i) => i.id === selectedRepId) && list.length > 0) {
+    selectedRepId = list[0].id;
+  }
 
   grid.innerHTML = list
     .map(
       (item) => `
-      <article class="rep-card ${item.winner ? "is-winner" : ""}">
+      <article class="rep-card ${item.winner ? "is-winner" : ""} ${item.id === selectedRepId ? "is-selected" : ""}" data-rep-id="${item.id}" tabindex="0" role="button" aria-pressed="${item.id === selectedRepId}">
         <div class="rep-top">
           <span class="rep-genre">${item.genre}</span>
           <span class="rep-badge ${item.winner ? "winner" : "normal"}">
@@ -369,10 +498,31 @@ function renderRepertoire(filter = "all") {
           <span>⚖️ ${item.weight}</span>
         </div>
         <p class="rep-note">${item.note}</p>
+        <div class="rep-click-hint">
+          <span>${item.id === selectedRepId ? "선택됨 · 아래 상세 키트 표시 중" : "클릭해서 키트 구성 · 수익 계산"}</span>
+          <span>→</span>
+        </div>
       </article>
     `
     )
     .join("");
+
+  grid.querySelectorAll(".rep-card").forEach((card) => {
+    const selectCard = () => {
+      selectedRepId = card.dataset.repId;
+      renderRepertoire(currentRepFilter);
+      document.getElementById("repDetailPanel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+    card.addEventListener("click", selectCard);
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        selectCard();
+      }
+    });
+  });
+
+  renderRepDetail(selectedRepId);
 }
 
 document.querySelectorAll(".filter-pill").forEach((pill) => {
@@ -544,3 +694,352 @@ function renderArchive() {
 renderRepertoire("all");
 renderSimulator();
 renderArchive();
+
+/* ==========================================
+   ACT IV: 티켓 손익분기점(BEP) 계산기 대시보드
+   ========================================== */
+const BEP_PRESETS = {
+  paris: {
+    label: "5인 파리 컴팩트",
+    seats: 250,
+    price: 45000,
+    shows: 6,
+    occupancy: 75,
+    fixedCost: 2800, // 만 원
+    varCost: 150,    // 만 원
+    feeRate: 10
+  },
+  standard: {
+    label: "8인 표준 투어",
+    seats: 600,
+    price: 60000,
+    shows: 8,
+    occupancy: 70,
+    fixedCost: 7500,
+    varCost: 320,
+    feeRate: 12
+  },
+  grand: {
+    label: "국내 대극장",
+    seats: 1200,
+    price: 75000,
+    shows: 4,
+    occupancy: 65,
+    fixedCost: 11000,
+    varCost: 550,
+    feeRate: 15
+  }
+};
+
+let currentBepPreset = "paris";
+
+const bepEls = {
+  seats: document.getElementById("bepSeats"),
+  price: document.getElementById("bepPrice"),
+  shows: document.getElementById("bepShows"),
+  occupancy: document.getElementById("bepOccupancy"),
+  fixedCost: document.getElementById("bepFixedCost"),
+  varCost: document.getElementById("bepVarCost"),
+  feeRate: document.getElementById("bepFeeRate"),
+  seatsOut: document.getElementById("bepSeatsOut"),
+  priceOut: document.getElementById("bepPriceOut"),
+  showsOut: document.getElementById("bepShowsOut"),
+  occupancyOut: document.getElementById("bepOccupancyOut"),
+  fixedCostOut: document.getElementById("bepFixedCostOut"),
+  varCostOut: document.getElementById("bepVarCostOut"),
+  feeRateOut: document.getElementById("bepFeeRateOut"),
+  kpiBepAudience: document.getElementById("kpiBepAudience"),
+  kpiBepPerShow: document.getElementById("kpiBepPerShow"),
+  kpiBepRate: document.getElementById("kpiBepRate"),
+  kpiBepStatus: document.getElementById("kpiBepStatus"),
+  kpiRevenue: document.getElementById("kpiRevenue"),
+  kpiTotalCost: document.getElementById("kpiTotalCost"),
+  kpiProfit: document.getElementById("kpiProfit"),
+  kpiRoi: document.getElementById("kpiRoi"),
+  kpiProfitCard: document.getElementById("kpiProfitCard"),
+  chartSvg: document.getElementById("bepChartSvg"),
+  scenarioBody: document.getElementById("bepScenarioBody"),
+  exportBtn: document.getElementById("bepExportCsvBtn"),
+  resetBtn: document.getElementById("bepResetBtn")
+};
+
+function formatKRW(won) {
+  const abs = Math.abs(won);
+  const sign = won < 0 ? "-" : "";
+  if (abs >= 100000000) {
+    return `${sign}${(abs / 100000000).toFixed(2)}억 원`;
+  }
+  if (abs >= 10000) {
+    return `${sign}${Math.round(abs / 10000).toLocaleString("ko-KR")}만 원`;
+  }
+  return `${sign}${Math.round(abs).toLocaleString("ko-KR")}원`;
+}
+
+function getBepState() {
+  const seats = Number(bepEls.seats.value);
+  const price = Number(bepEls.price.value);
+  const shows = Number(bepEls.shows.value);
+  const occupancy = Number(bepEls.occupancy.value);
+  const fixedCost = Number(bepEls.fixedCost.value) * 10000;
+  const varCostPerShow = Number(bepEls.varCost.value) * 10000;
+  const feeRate = Number(bepEls.feeRate.value) / 100;
+
+  const netTicketPrice = price * (1 - feeRate);
+  const totalCapacity = seats * shows;
+  const totalCost = fixedCost + varCostPerShow * shows;
+  const expectedAudience = Math.round(totalCapacity * (occupancy / 100));
+  const expectedRevenue = expectedAudience * netTicketPrice;
+  const expectedProfit = expectedRevenue - totalCost;
+  const roi = totalCost > 0 ? (expectedProfit / totalCost) * 100 : 0;
+
+  const bepAudience = netTicketPrice > 0 ? Math.ceil(totalCost / netTicketPrice) : Infinity;
+  const bepPerShow = shows > 0 ? Math.ceil(bepAudience / shows) : Infinity;
+  const bepRate = totalCapacity > 0 ? (bepAudience / totalCapacity) * 100 : Infinity;
+
+  return {
+    seats,
+    price,
+    shows,
+    occupancy,
+    fixedCost,
+    varCostPerShow,
+    feeRate,
+    netTicketPrice,
+    totalCapacity,
+    totalCost,
+    expectedAudience,
+    expectedRevenue,
+    expectedProfit,
+    roi,
+    bepAudience,
+    bepPerShow,
+    bepRate
+  };
+}
+
+function renderBepChart(state) {
+  const svg = bepEls.chartSvg;
+  if (!svg) return;
+
+  const W = 640;
+  const H = 260;
+  const pad = { top: 24, right: 28, bottom: 38, left: 74 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+
+  const maxRev = state.totalCapacity * state.netTicketPrice;
+  const maxY = Math.max(maxRev, state.totalCost, 1000000) * 1.12;
+
+  const xOf = (pct) => pad.left + (pct / 100) * plotW;
+  const yOf = (val) => pad.top + plotH - (val / maxY) * plotH;
+
+  // Y축 눈금 4단계
+  const yTicks = [0, 0.25, 0.5, 0.75, 1].map((t) => {
+    const val = maxY * t;
+    const y = yOf(val);
+    return `
+      <line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3,3" />
+      <text x="${pad.left - 10}" y="${y + 4}" text-anchor="end" fill="#7f778c" font-size="11" font-family="JetBrains Mono, monospace">${formatKRW(val).replace(" 원", "")}</text>
+    `;
+  }).join("");
+
+  // X축 눈금
+  const xTicks = [0, 25, 50, 75, 100].map((pct) => {
+    const x = xOf(pct);
+    return `
+      <line x1="${x}" y1="${pad.top}" x2="${x}" y2="${H - pad.bottom}" stroke="rgba(255,255,255,0.05)" />
+      <text x="${x}" y="${H - 14}" text-anchor="middle" fill="#7f778c" font-size="11" font-family="JetBrains Mono, monospace">${pct}%</text>
+    `;
+  }).join("");
+
+  // 총 비용선 (수평선)
+  const costY = yOf(state.totalCost);
+  // 순매출선 (0% -> 100%)
+  const revY0 = yOf(0);
+  const revY100 = yOf(maxRev);
+
+  // 현재 예상 점유율 수직선
+  const curX = xOf(state.occupancy);
+  const curRevY = yOf(state.expectedRevenue);
+
+  // BEP 교차점 (0~100% 범위 내일 때)
+  let bepMarker = "";
+  if (state.bepRate >= 0 && state.bepRate <= 100) {
+    const bx = xOf(state.bepRate);
+    const by = yOf(state.totalCost);
+    const labelAnchor = state.bepRate > 72 ? "end" : "start";
+    const labelDx = state.bepRate > 72 ? -10 : 10;
+    bepMarker = `
+      <line x1="${bx}" y1="${by}" x2="${bx}" y2="${H - pad.bottom}" stroke="#e6b34b" stroke-width="1.2" stroke-dasharray="4,3" />
+      <circle cx="${bx}" cy="${by}" r="6" fill="#e6b34b" stroke="#0d0b11" stroke-width="2" />
+      <text x="${bx + labelDx}" y="${by - 10}" text-anchor="${labelAnchor}" fill="#e6b34b" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">BEP ${state.bepRate.toFixed(1)}%</text>
+    `;
+  }
+
+  svg.innerHTML = `
+    ${yTicks}
+    ${xTicks}
+    <line x1="${pad.left}" y1="${H - pad.bottom}" x2="${W - pad.right}" y2="${H - pad.bottom}" stroke="rgba(255,255,255,0.22)" />
+    <line x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${H - pad.bottom}" stroke="rgba(255,255,255,0.22)" />
+
+    <!-- 총 비용선 -->
+    <line x1="${pad.left}" y1="${costY}" x2="${W - pad.right}" y2="${costY}" stroke="#c93b4b" stroke-width="2.5" />
+
+    <!-- 순매출선 -->
+    <line x1="${pad.left}" y1="${revY0}" x2="${W - pad.right}" y2="${revY100}" stroke="#34d399" stroke-width="2.5" />
+
+    <!-- 현재 예상 점유율 -->
+    <line x1="${curX}" y1="${pad.top}" x2="${curX}" y2="${H - pad.bottom}" stroke="rgba(255,255,255,0.35)" stroke-width="1.2" stroke-dasharray="2,3" />
+    <circle cx="${curX}" cy="${curRevY}" r="5" fill="#34d399" stroke="#0d0b11" stroke-width="2" />
+    <text x="${curX}" y="${pad.top - 7}" text-anchor="middle" fill="#f6f2eb" font-size="11">예상 ${state.occupancy}%</text>
+
+    ${bepMarker}
+  `;
+}
+
+function updateBepDashboard() {
+  if (!bepEls.seats) return;
+  const s = getBepState();
+
+  bepEls.seatsOut.textContent = `${s.seats.toLocaleString("ko-KR")}석`;
+  bepEls.priceOut.textContent = `${s.price.toLocaleString("ko-KR")}원`;
+  bepEls.showsOut.textContent = `${s.shows}회`;
+  bepEls.occupancyOut.textContent = `${s.occupancy}%`;
+  bepEls.fixedCostOut.textContent = `${(s.fixedCost / 10000).toLocaleString("ko-KR")}만 원`;
+  bepEls.varCostOut.textContent = `${(s.varCostPerShow / 10000).toLocaleString("ko-KR")}만 원`;
+  bepEls.feeRateOut.textContent = `${Math.round(s.feeRate * 100)}%`;
+
+  bepEls.kpiBepAudience.textContent = Number.isFinite(s.bepAudience)
+    ? `${s.bepAudience.toLocaleString("ko-KR")}명`
+    : "산출 불가";
+  bepEls.kpiBepPerShow.textContent = Number.isFinite(s.bepPerShow)
+    ? `회당 평균 ${s.bepPerShow.toLocaleString("ko-KR")}명 / 총 ${s.totalCapacity.toLocaleString("ko-KR")}석`
+    : "-";
+
+  bepEls.kpiBepRate.textContent = Number.isFinite(s.bepRate) ? `${s.bepRate.toFixed(1)}%` : "-";
+  bepEls.kpiBepStatus.textContent =
+    s.bepRate > 100
+      ? "⚠ 100% 초과 (적자 구조 · 단가/회차 조정 필요)"
+      : s.occupancy >= s.bepRate
+        ? "✅ 예상 점유율이 손익분기점 이상"
+        : "⏳ 손익분기점까지 객석 확보 필요";
+
+  bepEls.kpiRevenue.textContent = formatKRW(s.expectedRevenue);
+  bepEls.kpiTotalCost.textContent = `총 비용 ${formatKRW(s.totalCost)}`;
+
+  bepEls.kpiProfit.textContent = `${s.expectedProfit >= 0 ? "+" : ""}${formatKRW(s.expectedProfit)}`;
+  bepEls.kpiRoi.textContent = `ROI ${s.roi >= 0 ? "+" : ""}${s.roi.toFixed(1)}% (${s.expectedAudience.toLocaleString("ko-KR")}명 기준)`;
+
+  bepEls.kpiProfitCard.classList.remove("is-profit", "is-loss");
+  bepEls.kpiProfitCard.classList.add(s.expectedProfit >= 0 ? "is-profit" : "is-loss");
+
+  renderBepChart(s);
+
+  // 시나리오 테이블
+  const rates = [40, 60, 75, 90, 100];
+  if (!rates.includes(s.occupancy)) {
+    rates.push(s.occupancy);
+    rates.sort((a, b) => a - b);
+  }
+
+  bepEls.scenarioBody.innerHTML = rates
+    .map((pct) => {
+      const aud = Math.round(s.totalCapacity * (pct / 100));
+      const rev = aud * s.netTicketPrice;
+      const prof = rev - s.totalCost;
+      const isCur = pct === s.occupancy;
+      return `
+        <tr class="${isCur ? "is-current-row" : ""}">
+          <td>${pct}% ${isCur ? "(현재 설정)" : ""}</td>
+          <td>${aud.toLocaleString("ko-KR")}명</td>
+          <td>${formatKRW(rev)}</td>
+          <td>${formatKRW(s.totalCost)}</td>
+          <td class="${prof >= 0 ? "profit-pos" : "profit-neg"}">${prof >= 0 ? "+" : ""}${formatKRW(prof)}</td>
+        </tr>
+      `;
+    })
+    .join("");
+}
+
+function applyBepPreset(key) {
+  const p = BEP_PRESETS[key];
+  if (!p || !bepEls.seats) return;
+  currentBepPreset = key;
+  bepEls.seats.value = p.seats;
+  bepEls.price.value = p.price;
+  bepEls.shows.value = p.shows;
+  bepEls.occupancy.value = p.occupancy;
+  bepEls.fixedCost.value = p.fixedCost;
+  bepEls.varCost.value = p.varCost;
+  bepEls.feeRate.value = p.feeRate;
+
+  document.querySelectorAll(".bep-preset-btn").forEach((btn) => {
+    const active = btn.dataset.preset === key;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", String(active));
+  });
+
+  updateBepDashboard();
+}
+
+if (bepEls.seats) {
+  [
+    bepEls.seats,
+    bepEls.price,
+    bepEls.shows,
+    bepEls.occupancy,
+    bepEls.fixedCost,
+    bepEls.varCost,
+    bepEls.feeRate
+  ].forEach((input) => {
+    input.addEventListener("input", updateBepDashboard);
+  });
+
+  document.querySelectorAll(".bep-preset-btn").forEach((btn) => {
+    btn.addEventListener("click", () => applyBepPreset(btn.dataset.preset));
+  });
+
+  bepEls.resetBtn?.addEventListener("click", () => applyBepPreset(currentBepPreset));
+
+  bepEls.exportBtn?.addEventListener("click", () => {
+    const s = getBepState();
+    const rows = [
+      ["항목", "값"],
+      ["극장 좌석 수(석)", s.seats],
+      ["평균 티켓 단가(원)", s.price],
+      ["총 공연 회차(회)", s.shows],
+      ["예상 유료 객석 점유율(%)", s.occupancy],
+      ["예매수수료 및 할인율(%)", Math.round(s.feeRate * 100)],
+      ["고정 제작·투어비(원)", s.fixedCost],
+      ["회당 변동 운영비(원)", s.varCostPerShow],
+      ["총 비용(원)", s.totalCost],
+      ["손익분기 관객 수(명)", s.bepAudience],
+      ["손익분기 객석률(%)", s.bepRate.toFixed(1)],
+      ["예상 관객 수(명)", s.expectedAudience],
+      ["예상 순매출(원)", Math.round(s.expectedRevenue)],
+      ["예상 순수익(원)", Math.round(s.expectedProfit)],
+      [],
+      ["점유율(%)", "예상 관객 수(명)", "예상 순매출(원)", "총 비용(원)", "예상 순수익(원)"]
+    ];
+
+    [40, 60, 75, 90, 100].forEach((pct) => {
+      const aud = Math.round(s.totalCapacity * (pct / 100));
+      const rev = Math.round(aud * s.netTicketPrice);
+      const prof = rev - s.totalCost;
+      rows.push([pct, aud, rev, s.totalCost, prof]);
+    });
+
+    const csvContent = "\uFEFF" + rows.map((r) => r.join(",")).join("\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `PULSE01_티켓_손익분기점_시뮬레이션.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  applyBepPreset("paris");
+}

@@ -35,10 +35,15 @@
         <a href="#screening-room">발표 무대</a>
         <a href="#repertoire">레퍼토리</a>
         <a href="#kit-simulator">공연키트 시뮬레이터</a>
+        <a href="#bep-dashboard">손익분기점 계산기</a>
+        <a href="./dashboard.html">엑셀 대시보드</a>
         <a href="#archive">자료실</a>
       </nav>
 
-      <div class="header-actions">
+      <div class="header-actions" style="display:flex; gap:8px; align-items:center;">
+        <a href="./dashboard.html" class="btn btn-outline btn-sm">
+          <span>대시보드</span>
+        </a>
         <a href="./assets/공연키트_강의패키지/02_완성샘플_공연키트/PULSE01_표준_공연키트_매뉴얼.html" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
           <span>표준 매뉴얼</span>
         </a>
@@ -221,6 +226,11 @@
         <div class="repertoire-grid" id="repertoireGrid">
           <!-- JS로 렌더링 -->
         </div>
+
+        <!-- 선택된 공연 상세 키트 & 손익분기 연동 패널 -->
+        <div class="rep-detail-panel" id="repDetailPanel" aria-live="polite">
+          <!-- JS로 렌더링 -->
+        </div>
       </div>
     </section>
 
@@ -294,6 +304,174 @@
       </div>
     </section>
 
+    <!-- 4.5. BEP DASHBOARD: 티켓 손익분기점(BEP) 계산기 -->
+    <section id="bep-dashboard" class="section bep-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">ACT IV · TICKET BREAK-EVEN DASHBOARD</span>
+            <h2 class="section-title">공연 티켓 손익분기점(BEP) 계산기</h2>
+            <p class="section-subtitle">
+              극장 좌석 수, 티켓 단가, 공연 회차와 제작·운영비를 조절해 <strong>손익분기 관객 수·객석률</strong>과 <strong>예상 수익</strong>을 실시간으로 시뮬레이션하세요.
+            </p>
+          </div>
+
+          <div class="bep-presets" id="bepPresets" role="tablist" aria-label="공연 규모 프리셋">
+            <button type="button" class="bep-preset-btn active" role="tab" aria-selected="true" data-preset="paris">
+              <strong>5인 파리 컴팩트</strong>
+              <span>250석 · 6회</span>
+            </button>
+            <button type="button" class="bep-preset-btn" role="tab" aria-selected="false" data-preset="standard">
+              <strong>8인 표준 투어</strong>
+              <span>600석 · 8회</span>
+            </button>
+            <button type="button" class="bep-preset-btn" role="tab" aria-selected="false" data-preset="grand">
+              <strong>국내 대극장</strong>
+              <span>1,200석 · 4회</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bep-layout">
+          <!-- 좌측: 파라미터 입력 패널 -->
+          <div class="panel bep-input-panel">
+            <div class="panel-header">
+              <h3>🎛️ 공연 수익·비용 변수 설정</h3>
+              <button type="button" class="chip-btn" id="bepResetBtn">초기화</button>
+            </div>
+
+            <div class="bep-controls">
+              <div class="bep-field">
+                <div class="bep-field-top">
+                  <label for="bepSeats">극장 좌석 수 (석)</label>
+                  <strong class="bep-val-badge" id="bepSeatsOut">250석</strong>
+                </div>
+                <input type="range" id="bepSeats" min="50" max="2000" step="10" value="250" />
+              </div>
+
+              <div class="bep-field">
+                <div class="bep-field-top">
+                  <label for="bepPrice">평균 티켓 단가 (원)</label>
+                  <strong class="bep-val-badge" id="bepPriceOut">45,000원</strong>
+                </div>
+                <input type="range" id="bepPrice" min="10000" max="150000" step="1000" value="45000" />
+              </div>
+
+              <div class="bep-field">
+                <div class="bep-field-top">
+                  <label for="bepShows">총 공연 회차 (회)</label>
+                  <strong class="bep-val-badge" id="bepShowsOut">6회</strong>
+                </div>
+                <input type="range" id="bepShows" min="1" max="30" step="1" value="6" />
+              </div>
+
+              <div class="bep-field">
+                <div class="bep-field-top">
+                  <label for="bepOccupancy">예상 유료 객석 점유율 (%)</label>
+                  <strong class="bep-val-badge" id="bepOccupancyOut">75%</strong>
+                </div>
+                <input type="range" id="bepOccupancy" min="10" max="100" step="1" value="75" />
+              </div>
+
+              <div class="bep-field">
+                <div class="bep-field-top">
+                  <label for="bepFixedCost">고정 제작·투어비 (만 원)</label>
+                  <strong class="bep-val-badge" id="bepFixedCostOut">2,800만 원</strong>
+                </div>
+                <input type="range" id="bepFixedCost" min="500" max="30000" step="100" value="2800" />
+              </div>
+
+              <div class="bep-field">
+                <div class="bep-field-top">
+                  <label for="bepVarCost">회당 변동 운영비 (만 원)</label>
+                  <strong class="bep-val-badge" id="bepVarCostOut">150만 원</strong>
+                </div>
+                <input type="range" id="bepVarCost" min="30" max="2000" step="10" value="150" />
+              </div>
+
+              <div class="bep-field">
+                <div class="bep-field-top">
+                  <label for="bepFeeRate">예매수수료 · 평균 할인율 (%)</label>
+                  <strong class="bep-val-badge" id="bepFeeRateOut">10%</strong>
+                </div>
+                <input type="range" id="bepFeeRate" min="0" max="40" step="1" value="10" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 우측: KPI + 실시간 BEP 차트 + 시나리오 테이블 -->
+          <div class="bep-results-col">
+            <div class="bep-kpi-grid">
+              <div class="bep-kpi-card">
+                <span class="bep-kpi-label">손익분기 관객 수 (BEP)</span>
+                <strong class="bep-kpi-value" id="kpiBepAudience">-</strong>
+                <span class="bep-kpi-sub" id="kpiBepPerShow">-</span>
+              </div>
+              <div class="bep-kpi-card">
+                <span class="bep-kpi-label">손익분기 객석률</span>
+                <strong class="bep-kpi-value" id="kpiBepRate">-</strong>
+                <span class="bep-kpi-sub" id="kpiBepStatus">-</span>
+              </div>
+              <div class="bep-kpi-card">
+                <span class="bep-kpi-label">예상 순매출 / 총 비용</span>
+                <strong class="bep-kpi-value" id="kpiRevenue">-</strong>
+                <span class="bep-kpi-sub" id="kpiTotalCost">-</span>
+              </div>
+              <div class="bep-kpi-card" id="kpiProfitCard">
+                <span class="bep-kpi-label">예상 순수익 (ROI)</span>
+                <strong class="bep-kpi-value" id="kpiProfit">-</strong>
+                <span class="bep-kpi-sub" id="kpiRoi">-</span>
+              </div>
+            </div>
+
+            <!-- 실시간 BEP SVG 그래프 -->
+            <div class="panel bep-chart-panel">
+              <div class="panel-header">
+                <h3>📈 객석 점유율별 매출·비용 교차 그래프</h3>
+                <div class="bep-legend">
+                  <span><i class="dot dot-rev"></i>순매출</span>
+                  <span><i class="dot dot-cost"></i>총 비용</span>
+                  <span><i class="dot dot-bep"></i>손익분기점</span>
+                </div>
+              </div>
+              <div class="bep-svg-wrap">
+                <svg id="bepChartSvg" viewBox="0 0 640 260" class="bep-svg" aria-label="티켓 손익분기점 그래프"></svg>
+              </div>
+            </div>
+
+            <!-- 점유율 시나리오 비교 + CSV 다운로드 -->
+            <div class="panel bep-table-panel">
+              <div class="panel-header">
+                <h3>📊 객석 점유율별 시나리오 비교</h3>
+                <div class="featured-btn-group">
+                  <a href="./공연키트_장비_및_손익분기점.xlsx" download="공연키트_장비_및_손익분기점.xlsx" class="btn btn-outline btn-sm">
+                    <span>엑셀(.xlsx) 다운로드</span>
+                  </a>
+                  <button type="button" class="btn btn-gold btn-sm" id="bepExportCsvBtn">
+                    <span>시뮬레이션 결과 CSV 다운로드</span>
+                  </button>
+                </div>
+              </div>
+              <div class="bep-table-wrap">
+                <table class="bep-table">
+                  <thead>
+                    <tr>
+                      <th>점유율</th>
+                      <th>예상 관객 수</th>
+                      <th>예상 순매출</th>
+                      <th>총 비용</th>
+                      <th>예상 순수익</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bepScenarioBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 5. ARCHIVE: 강의 패키지 & 요약 PDF 자료실 -->
     <section id="archive" class="section archive-section">
       <div class="container">
@@ -351,6 +529,8 @@
       <div class="footer-links">
         <a href="#screening-room">홍보영상 재생</a>
         <a href="#kit-simulator">공연키트 시뮬레이터</a>
+        <a href="#bep-dashboard">손익분기점 계산기</a>
+        <a href="./dashboard.html">엑셀 대시보드</a>
         <a href="#overture">맨 위로 ↑</a>
       </div>
     </div>
